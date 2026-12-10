@@ -1,0 +1,13 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "wails-file-renamer",
+  "outputfilename": "wails-file-renamer",
+  "frontend:install": "npm install",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "auto",
+  "author": {
+    "name": "hashjenny",
+    "email": "30530551+hashjenny@users.noreply.github.com"
+  }
+}

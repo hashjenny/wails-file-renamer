@@ -1,0 +1,69 @@
+@import "@fontsource-variable/geist";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  .theme {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Geist Variable', sans-serif;
+  }
+  :root {
+    color-scheme: light;
+    --background: 210 25% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 214 32% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 214 26% 93%;
+    --muted-foreground: 215 18% 42%;
+    --accent: 214 32% 92%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 24% 87%;
+    --input: 214 22% 80%;
+    --ring: 221 83% 53%;
+    --radius: 0.625rem;
+  }
+  .dark {
+    color-scheme: dark;
+    --background: 222 24% 11%;
+    --foreground: 210 30% 96%;
+    --card: 222 22% 15%;
+    --card-foreground: 210 30% 96%;
+    --popover: 222 22% 15%;
+    --popover-foreground: 210 30% 96%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 19% 21%;
+    --secondary-foreground: 210 30% 96%;
+    --muted: 222 19% 20%;
+    --muted-foreground: 215 20% 68%;
+    --accent: 222 19% 23%;
+    --accent-foreground: 210 30% 96%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 17% 25%;
+    --input: 222 17% 30%;
+    --ring: 217 91% 60%;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  [data-file-drop-target].file-drop-target-active {
+    border-color: hsl(var(--primary)) !important;
+    background-color: hsl(var(--primary) / 0.08) !important;
+  }
+}
