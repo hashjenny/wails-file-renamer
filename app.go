@@ -22,12 +22,9 @@ func NewApp() *App {
 	return &App{}
 }
 
-// startup 在应用启动时调用，保存上下文并监听文件拖放事件
+// startup 在应用启动时调用，保存上下文
 func (a *App) startup(ctx context.Context) {
 	a.ctx = ctx
-	wailsRuntime.OnFileDrop(ctx, func(x, y int, paths []string) {
-		wailsRuntime.EventsEmit(ctx, "wails-file-drop", paths)
-	})
 }
 
 // ItemMetadata 包含文件/文件夹元信息
@@ -65,9 +62,12 @@ func normalizePath(p string) string {
 
 // GetItemsMetadata 获取拖入文件或文件夹的元数据列表（ctime 自动计算）
 func (a *App) GetItemsMetadata(paths []string) []ItemMetadata {
-	var results []ItemMetadata
+	results := make([]ItemMetadata, 0, len(paths))
 	for _, p := range paths {
 		p = normalizePath(p)
+		if p == "" {
+			continue
+		}
 		// 转换绝对路径与文件名
 		absPath, err := filepath.Abs(p)
 		if err != nil {

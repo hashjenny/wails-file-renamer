@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 // 导入 Wails 自动生成的 Go 逻辑 JS 绑定方法
 import { GetItemsMetadata, ExecuteRename, UndoRename, RevealInFinder, ToggleAlwaysOnTop } from "../wailsjs/go/main/App";
-import { EventsOn } from "../wailsjs/runtime";
+import { OnFileDrop, OnFileDropOff } from "../wailsjs/runtime";
 
 // 导入 lucide-react 高清矢量图标
 import { 
@@ -131,27 +131,15 @@ export default function App() {
     );
   }, [autoAddDatePrefix]);
 
-  // --- 防止 Webview 默认拖拽文件时打开/导航行为 ---
+  // --- 挂载时注册 Wails 原生文件拖放监听（useDropTarget=false 全窗口可接收，兼容 Windows WebView2 与 macOS） ---
   useEffect(() => {
-    const handleDragOver = (e: DragEvent) => e.preventDefault();
-    const handleDrop = (e: DragEvent) => e.preventDefault();
-    window.addEventListener("dragover", handleDragOver);
-    window.addEventListener("drop", handleDrop);
-    return () => {
-      window.removeEventListener("dragover", handleDragOver);
-      window.removeEventListener("drop", handleDrop);
-    };
-  }, []);
-
-  // --- 挂载时监听 Wails 原生文件拖放事件 ---
-  useEffect(() => {
-    const unsubscribe = EventsOn("wails-file-drop", (paths: string[]) => {
+    OnFileDrop((_x, _y, paths) => {
       if (paths && paths.length > 0) {
         handleLoadMetadata(paths);
       }
-    });
+    }, false);
     return () => {
-      unsubscribe();
+      OnFileDropOff();
     };
   }, []);
 
@@ -185,6 +173,7 @@ export default function App() {
   async function handleLoadMetadata(paths: string[]) {
     try {
       const rawMetadata = await GetItemsMetadata(paths);
+      if (!rawMetadata || rawMetadata.length === 0) return;
 
       const loadedItems: PendingItem[] = rawMetadata.map(meta => {
         const defaultTarget = computeDefaultTargetName(
