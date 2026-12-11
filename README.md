@@ -50,6 +50,21 @@ wails build
 wails build -platform windows/amd64 -skipbindings
 ```
 
+## 下载与自动发布（GitHub Releases）
+
+项目已配置 GitHub Actions 自动构建工作流（[.github/workflows/release.yml](./.github/workflows/release.yml)）：
+
+- **直接下载**：前往仓库主页右侧 **Releases** 页面下载对应平台产物：
+  - Windows 11：`wails-file-renamer-windows-amd64.exe`
+  - macOS（Apple Silicon / Intel 通用）：`wails-file-renamer-macos-universal.zip`（解压后即可运行 `.app`）
+  - 校验文件：`SHA256SUMS.txt`
+- **触发新版本发布**：
+  ```bash
+  git tag v1.0.0
+  git push origin v1.0.0
+  ```
+  也可在 GitHub 仓库 **Actions -> Release -> Run workflow** 手动输入 tag 触发发布。
+
 ## 项目结构
 
 详见 [AGENTS.md](./AGENTS.md)。

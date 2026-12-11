@@ -19,6 +19,7 @@
 ├── ctime_linux.go                # Linux/Unix 文件时间兜底读取
 ├── wails.json                    # Wails 项目构建与前端脚本配置
 ├── go.mod / go.sum               # Go 模块依赖
+├── .github/workflows/release.yml # GitHub Actions 多平台构建与 Release 发布工作流
 ├── build/                        # 图标、plist、manifest 与打包输出目录（build/bin 已忽略）
 └── frontend/
     ├── index.html
@@ -50,3 +51,8 @@
 - 修改 UI 样式时注意项目使用 **Tailwind CSS v3**，主题色使用 `hsl(var(--...) / <alpha-value>)`，避免引入仅限 Tailwind v4 的语法。
 - 修改 `app.go` 导出方法签名后需同步重新生成 `frontend/wailsjs`。
 - **严禁提交** 编译产物（`build/bin`、根目录二进制文件）、`node_modules`、`frontend/dist`、`.DS_Store` 以及任何密钥或本机隐私路径。
+
+## 自动发布（CI / Release）
+- 工作流文件：`.github/workflows/release.yml`
+- 触发方式：推送 `v*` 标签（如 `git tag v1.0.0 && git push origin v1.0.0`）或手动触发 `workflow_dispatch`
+- 产出附件：`wails-file-renamer-windows-amd64.exe`、`wails-file-renamer-macos-universal.zip`、`SHA256SUMS.txt`
